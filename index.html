@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Аня — 14 февраля</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            position: relative;
+            background: #fff9fa;
+        }
+
+        /* ---------------------------------------------
+           АБСТРАКТНАЯ ФОНОВАЯ АНИМАЦИЯ (никаких сердец)
+           --------------------------------------------- */
+        .fluid-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .moving-blob {
+            position: absolute;
+            width: 90vmax;
+            height: 90vmax;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, rgba(255, 218, 224, 0.5), rgba(255, 235, 240, 0.2));
+            filter: blur(70px);
+            animation: drift 24s infinite alternate ease-in-out;
+        }
+
+        .blob1 {
+            top: -20%;
+            left: -20%;
+            background: radial-gradient(circle, #ffe7eb, #ffeef0);
+            width: 100vmax;
+            height: 100vmax;
+            animation: drift 26s infinite alternate;
+        }
+
+        .blob2 {
+            bottom: -30%;
+            right: -20%;
+            background: radial-gradient(circle, #ffe2e8, #ffdbe0);
+            width: 110vmax;
+            height: 110vmax;
+            animation: drift 30s infinite alternate-reverse;
+        }
+
+        .blob3 {
+            top: 40%;
+            left: 30%;
+            background: radial-gradient(circle, #ffedf0, #fff3f5);
+            width: 80vmax;
+            height: 80vmax;
+            opacity: 0.5;
+            animation: drift 22s infinite alternate;
+        }
+
+        @keyframes drift {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(8%, 6%) scale(1.1); }
+        }
+
+        /* Светлые полосы — движение */
+        .moving-lines {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            opacity: 0.2;
+        }
+
+        .line {
+            position: absolute;
+            width: 200%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #ffb6c1, #ffc0cb, transparent);
+            animation: slide 18s infinite linear;
+        }
+
+        .line1 { top: 20%; animation-delay: 0s; opacity: 0.3; }
+        .line2 { top: 50%; animation-delay: -5s; opacity: 0.2; width: 180%; }
+        .line3 { top: 80%; animation-delay: -11s; opacity: 0.25; }
+        .line4 { top: 35%; animation-delay: -7s; opacity: 0.15; width: 220%; }
+
+        @keyframes slide {
+            0% { transform: translateX(-50%); }
+            100% { transform: translateX(0%); }
+        }
+
+        /* ---------------------------------------------
+           ОТКРЫТКА — КРУПНАЯ, СВЕТЛАЯ, С КОНТРАСТОМ
+           --------------------------------------------- */
+        .card {
+            max-width: 900px;    /* ⬅️ крупнее */
+            width: 95%;
+            background: rgba(255, 255, 255, 0.9); /* белый с прозрачностью */
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border-radius: 56px;
+            padding: 60px 50px;  /* ⬅️ ещё больше воздуха */
+            position: relative;
+            z-index: 30;
+            box-shadow: 0 30px 50px rgba(255, 180, 190, 0.2),
+                        0 0 0 1.5px rgba(255, 230, 235, 0.8),
+                        inset 0 0 40px rgba(255, 255, 255, 0.9);
+            border: 1px solid white;
+        }
+
+        /* Белая шапка с контрастным именем */
+        .name-block {
+            background: white;
+            border-radius: 120px;
+            padding: 20px 40px;
+            display: inline-block;
+            margin: 0 auto 30px;
+            box-shadow: 0 8px 0 #ffe2e6, 0 20px 40px rgba(255, 200, 210, 0.2);
+            border: 2px solid #fff5f7;
+            width: fit-content;
+        }
+
+        .name-block h1 {
+            font-size: 5rem;      /* очень крупно */
+            font-weight: 700;
+            color: #b83b4b;
+            letter-spacing: 6px;
+            line-height: 1;
+            text-shadow: 2px 2px 0 #ffe9ec;
+            margin: 0;
+        }
+
+        .date-line {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 30px;
+        }
+
+        .date-badge {
+            background: #ffffff;
+            border: 2.5px solid #ffbcc9;
+            padding: 12px 32px;
+            border-radius: 60px;
+            font-size: 1.6rem;
+            font-weight: 600;
+            color: #7f3a44;
+            box-shadow: 0 5px 0 #ffd0d6;
+            letter-spacing: 3px;
+            backdrop-filter: blur(4px);
+        }
+
+        /* КОНВЕРТ / ПЕЧАТЬ — большая и чистая */
+        .seal {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            margin: 20px 0 40px;
+            position: relative;
+        }
+
+        .circle-open {
+            width: 180px;
+            height: 180px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 15px 0 #ffd9df, 0 25px 50px rgba(255, 160, 180, 0.3);
+            border: 4px solid #fff0f2;
+            transition: all 0.25s ease;
+            margin-bottom: 20px;
+        }
+
+        .circle-open span {
+            font-size: 80px;
+            transform: rotate(0deg);
+            transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            color: #ff6f8a;
+            filter: drop-shadow(0 5px 5px rgba(255, 120, 140, 0.3));
+        }
+
+        .seal:hover .circle-open {
+            background: #fff9fb;
+            box-shadow: 0 8px 0 #ffd0d6, 0 25px 50px #ffc1cc;
+            transform: scale(0.98);
+        }
+
+        .seal:active .circle-open span {
+            transform: scale(0.85);
+        }
+
+        .flap-label {
+            background: white;
+            padding: 16px 42px;
+            border-radius: 50px;
+            font-size: 1.8rem;
+            font-weight: 650;
+            color: #6b2e38;
+            border: 3px solid #ffccd3;
+            box-shadow: 0 12px 0 #ffb1bd, 0 15px 30px rgba(255, 150, 170, 0.2);
+            letter-spacing: 6px;
+            backdrop-filter: blur(4px);
+            transition: 0.1s;
+            text-transform: uppercase;
+        }
+
+        .seal:active .flap-label {
+            transform: translateY(8px);
+            box-shadow: 0 4px 0 #ffb1bd, 0 15px 30px rgba(255, 150, 170, 0.2);
+        }
+
+        /* СЕКРЕТНОЕ ПИСЬМО — белое, контрастное */
+        .message-reveal {
+            background: white;
+            border-radius: 48px;
+            padding: 50px 45px;
+            margin-top: 40px;
+            border: 3px solid #ffd9df;
+            box-shadow: 0 15px 0 #ffd0d6, inset 0 0 40px #fff7f8;
+            display: none;
+            animation: appear 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        @keyframes appear {
+            0% { opacity: 0; transform: scale(0.92) translateY(25px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        .message-text {
+            font-size: 2.1rem;    /* крупный текст */
+            font-weight: 500;
+            color: #2c1e20;
+            line-height: 1.55;
+            white-space: pre-wrap;
+            background: #fffbfc;
+            padding: 35px 30px;
+            border-radius: 36px;
+            border: 3px dashed #ffb6c6;
+            font-family: 'Georgia', 'Times New Roman', serif;
+            word-break: break-word;
+            box-shadow: inset 0 0 0 2px white, inset 0 0 20px #ffeef0;
+            margin-bottom: 25px;
+        }
+
+        .signature {
+            font-size: 1.9rem;
+            color: #a53f4b;
+            font-weight: 600;
+            text-align: right;
+            border-top: 3px solid #ffe2e7;
+            padding-top: 25px;
+            margin-top: 10px;
+            font-style: italic;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .signature span {
+            background: #fff2f4;
+            padding: 8px 30px;
+            border-radius: 60px;
+            border: 2px solid #ffcbd3;
+            font-size: 1.6rem;
+        }
+
+        /* Белая плашка внизу */
+        .footer-note {
+            background: white;
+            border-radius: 100px;
+            padding: 16px 30px;
+            display: inline-block;
+            margin-top: 35px;
+            border: 2px solid #ffe3e7;
+            color: #7c3a44;
+            font-weight: 500;
+            font-size: 1.25rem;
+            box-shadow: 0 4px 0 #ffe0e4;
+            align-self: center;
+        }
+
+        /* Адаптация */
+        @media (max-width: 600px) {
+            .card { padding: 35px 25px; }
+            .name-block h1 { font-size: 3.5rem; }
+            .message-text { font-size: 1.7rem; }
+            .circle-open { width: 150px; height: 150px; }
+            .circle-open span { font-size: 70px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ФОН: Абстрактные движущиеся фигуры, совсем нет сердец -->
+    <div class="fluid-bg">
+        <div class="moving-blob blob1"></div>
+        <div class="moving-blob blob2"></div>
+        <div class="moving-blob blob3"></div>
+    </div>
+    <div class="moving-lines">
+        <div class="line line1"></div>
+        <div class="line line2"></div>
+        <div class="line line3"></div>
+        <div class="line line4"></div>
+    </div>
+
+    <!-- ОСНОВНАЯ ОТКРЫТКА — КРУПНАЯ, БЕЛАЯ, СВЕТЛАЯ -->
+    <div class="card">
+
+        <!-- Имя АНИ на белом контрастном фоне -->
+        <div style="text-align: center;">
+            <div class="name-block">
+                <h1>АНЯ</h1>
+            </div>
+        </div>
+
+        <!-- Дата — светло-розовое на белом -->
+        <div class="date-line">
+            <div class="date-badge">
+                14 февраля
+            </div>
+        </div>
+
+        <!-- ПЕЧАТЬ (открывашка) — минималистичная, белая -->
+        <div class="seal" id="openTrigger">
+            <div class="circle-open">
+                <span id="openIcon">💌</span>
+            </div>
+            <div class="flap-label" id="flapText">
+                открыть
+            </div>
+        </div>
+
+        <!-- СООБЩЕНИЕ — спрятано до клика -->
+        <div id="secretMessageBlock" class="message-reveal">
+            <div id="personalMessage" class="message-text">
+                <!-- СЮДА ПОДСТАВИТСЯ ТВОЙ ТЕКСТ -->
+            </div>
+            <div class="signature">
+                <span>с любовью</span>
+                ❤️
+            </div>
+        </div>
+
+        <!-- Белая подложка внизу для контраста -->
+        <div style="text-align: center;">
+            <div class="footer-note">
+                ✨ Аня Анюта Анечка Аннриета Анюша Нюша Анета Нюта ✨
+            </div>
+        </div>
+    </div>
+
+    <script>
+        (function(){
+            "use strict";
+
+            // ---------------------------------------------------------
+            // ТВОЁ СООБЩЕНИЕ — впиши сюда любой текст (можно с эмодзи)
+            // ---------------------------------------------------------
+            const loveLetter = `Моя любимая Анна,
+
+Сегодня 14 февраля, и я хочу сказать тебе самое главное.
+Ты делаешь мою жизнь светлой, тёплой и настоящей.
+Рядом с тобой всё обретает смысл.
+ я хочу тебе сказать что моя любовь к тебе не имеет календарь, и каждый день пытаюсь тебе показывать насколько я тебя люблю по факту, ты изменила мою жизнь на 180 градусов, пришла в момент где я потереным был и стабилизировала моё моральное состояние. Я желаю нам успех в наших отношениях и чтоб наша любовь никогда не имела ограничение а только больше становилась, желаю чтоб ты осталась в моей жизни до её конца, чтоб наши сердца всегда горели любовью, хочу чтоб мы всегда оказывали поддержку и помощь друг другу безусловно. В конце я хочу сказать что Я ТЕБЯ ЛЮБЛЮ, искренной, честной настоящей любовью
+Спасибо, что ты есть. 
+
+
+Мундер.`;
+            // ---------------------------------------------------------
+
+            // Элементы
+            const seal = document.getElementById('openTrigger');
+            const messageBlock = document.getElementById('secretMessageBlock');
+            const messageEl = document.getElementById('personalMessage');
+            const openIcon = document.getElementById('openIcon');
+            const flapBtn = document.getElementById('flapText');
+
+            // Устанавливаем текст сообщения
+            if (messageEl) {
+                messageEl.innerHTML = loveLetter.replace(/\n/g, '<br>');
+            }
+
+            // Функция открытия
+            function openCard() {
+                if (messageBlock.style.display === 'none' || getComputedStyle(messageBlock).display === 'none') {
+                    messageBlock.style.display = 'block';
+                    
+                    // Анимация иконки
+                    openIcon.style.transform = 'scale(0.8) rotate(-10deg)';
+                    openIcon.textContent = '💖';
+                    flapBtn.textContent = 'открыто';
+                    flapBtn.style.background = '#fff9fb';
+                    flapBtn.style.color = '#a13e4a';
+                    
+                    setTimeout(() => {
+                        openIcon.style.transform = 'scale(1) rotate(0deg)';
+                    }, 250);
+
+                    // Маленький эффект "вспышки"
+                    const flash = document.createElement('div');
+                    flash.style.position = 'absolute';
+                    flash.style.top = '50%';
+                    flash.style.left = '50%';
+                    flash.style.width = '40px';
+                    flash.style.height = '40px';
+                    flash.style.background = 'white';
+                    flash.style.borderRadius = '50%';
+                    flash.style.transform = 'translate(-50%, -50%)';
+                    flash.style.boxShadow = '0 0 80px white';
+                    flash.style.opacity = '0.8';
+                    flash.style.pointerEvents = 'none';
+                    flash.style.animation = 'fadeOut 0.6s forwards';
+                    seal.appendChild(flash);
+                    setTimeout(() => flash.remove(), 600);
+                }
+            }
+
+            // Добавляем ключевые кадры для вспышки
+            const styleSheet = document.createElement("style");
+            styleSheet.innerHTML = `
+                @keyframes fadeOut {
+                    0% { opacity: 0.8; transform: translate(-50%, -50%) scale(0.5); }
+                    100% { opacity: 0; transform: translate(-50%, -50%) scale(3); }
+                }
+            `;
+            document.head.appendChild(styleSheet);
+
+            // Вешаем событие
+            seal.addEventListener('click', function(e) {
+                e.stopPropagation();
+                openCard();
+            });
+
+            // Изначально скрываем сообщение
+            messageBlock.style.display = 'none';
+
+            // Ховер-эффекты (чисто косметика)
+            seal.addEventListener('mouseenter', function() {
+                openIcon.style.transform = 'scale(1.1)';
+            });
+            seal.addEventListener('mouseleave', function() {
+                openIcon.style.transform = 'scale(1)';
+            });
+
+        })();
+    </script>
+
+    <!-- Добавим каплю белой чистоты -->
+    <style>
+        /* Убираем всё, что могло напоминать сердца на фоне */
+        .fluid-bg .moving-blob {
+            mix-blend-mode: multiply;
+        }
+        body {
+            background: #fff3f5; /* очень светлый розовый */
+        }
+        .card {
+            background: rgba(255, 255, 255, 0.92);
+            border: 2px solid rgba(255, 255, 255, 0.9);
+        }
+        .message-text {
+            background: #fffafa;
+        }
+    </style>
+
+</body>
+</html>
